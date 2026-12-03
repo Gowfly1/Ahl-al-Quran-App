@@ -1,120 +1,659 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تطبيق أهل القرآن - تحميل مباشر APK</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahl-al-Quran | أهل القرآن — Application Islamique Hors Ligne</title>
+  <meta name="description" content="Téléchargez Ahl-al-Quran (أهل القرآن) pour Android : Saint Coran hors ligne, Adhan, horaires de prière, Adhkar, 99 Noms d'Allah, Tasbih intelligent, Hajj & Omra et Hijama prophétique." />
+
+  <!-- Aperçu WhatsApp / Facebook / Telegram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gowfly1.github.io/Ahl-al-Quran-App/" />
+  <meta property="og:title" content="Ahl-al-Quran | أهل القرآن — Compagnon Islamique Android" />
+  <meta property="og:description" content="Saint Coran hors ligne, Adhan, Adhkar, 99 Noms d'Allah, Tasbih intelligent, guide Hajj & Omra et calendrier Hijama. Gratuit et sans publicité." />
+  <meta property="og:image" content="https://gowfly1.github.io/Ahl-al-Quran-App/screen3.jpg" />
+  <meta name="theme-color" content="#071510" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #071410;
+      --bg-soft: #0c1f19;
+      --card: #102820;
+      --card-border: rgba(212, 175, 55, 0.24);
+      --emerald: #10b981;
+      --emerald-deep: #0e7c5b;
+      --gold: #d4af37;
+      --gold-soft: #f3d778;
+      --text: #f3f7f5;
+      --muted: #a7bdb4;
+      --radius: 20px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
-      color: #f8fafc;
-      margin: 0;
-      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(212, 175, 55, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
       min-height: 100vh;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 20, 16, 0.82);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .nav {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
     }
-    .card {
-      max-width: 560px;
-      width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 32px 24px;
-      border-radius: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-deep), #093d2d);
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: var(--gold-soft);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+      color: var(--gold-soft);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
+      color: #04120d;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
       text-align: center;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      padding: 5px 14px;
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-soft);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 25%, var(--gold-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #b88c1e);
+      color: #081410;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .release-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .release-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 42px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.05rem);
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Screenshots Carousel / Grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .shot-card {
+        flex: 0 0 74%;
+        max-width: 280px;
+        scroll-snap-align: center;
+      }
+    }
+
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .phone-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #040d0a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      aspect-ratio: 9 / 19.5;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-caption {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .shot-caption strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .shot-caption span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, var(--card), rgba(12, 31, 25, 0.9));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
       margin-bottom: 14px;
     }
-    h1 {
-      color: #ffffff;
-      font-size: 30px;
-      margin: 0 0 10px 0;
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
     }
-    .subtitle {
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.7;
-      margin-bottom: 24px;
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
     }
-    .features {
-      text-align: right;
-      background: #0f172a;
-      padding: 18px 20px;
-      border-radius: 14px;
-      margin-bottom: 26px;
-      list-style: none;
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
     }
-    .features li {
+
+    .step-card {
+      background: var(--bg-soft);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--emerald-deep);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-soft);
+      font-weight: 800;
       margin-bottom: 12px;
-      color: #e2e8f0;
-      font-size: 15px;
-      line-height: 1.5;
     }
-    .features li:last-child { margin-bottom: 0; }
-    .btn-download {
-      display: block;
-      width: 100%;
-      background: #10b981;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 18px;
-      padding: 16px 24px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
-      transition: background 0.2s;
+
+    .step-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
     }
-    .btn-download:hover { background: #059669; }
-    .meta {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-top: 14px;
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
-    .privacy {
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding: 28px 0 40px;
       margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid #334155;
-      font-size: 12px;
-      color: #94a3b8;
-      line-height: 1.6;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 10, 8, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      inset-inline-end: -10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      color: var(--gold-soft);
+      font-weight: 700;
+      font-size: 0.95rem;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">الإصدار الرسمي 1.0.0 • للأندرويد</div>
-    <h1>تطبيق أهل القرآن</h1>
-    <p class="subtitle">رفيقك اليومي لقراءة القرآن الكريم والأذكار الصوتية بدون إنترنت، بتصميم مريح وخطوط واضحة.</p>
-    
-    <ul class="features">
-      <li>📖 <strong>القرآن الكريم كاملاً (114 سورة / 6236 آية)</strong> يعمل بدون اتصال بالإنترنت</li>
-      <li>🤲 <strong>حصن المسلم والأذكار اليومية</strong> مع مشغل صوتي مدمج</li>
-      <li>🔔 <strong>تنبيهات ذكية</strong> لأذكار الصباح والمساء وما بعد الأذان</li>
-      <li>🌙 <strong>واجهة عصرية سلسة</strong> تدعم القراءة المريحة ليلاً ونهاراً</li>
-    </ul>
 
-    <a class="btn-download" href="https://github.com/Gowfly1/Ahl-al-Quran-App/releases/download/v1.0.0/Ahl-al-Quran-V1.0.0.apk">
-      ⬇️ تحميل التطبيق مباشرة (APK - 47.8 MB)
-    </a>
-    <div class="meta">ملف تثبيت رسمي وآمن • مجاني بالكامل وبدون إعلانات</div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-badge">☪</div>
+        <div>
+          <span class="brand-title" data-i18n="brandTitle">Ahl-al-Quran • أهل القرآن</span>
+          <span class="brand-sub" data-i18n="brandSub">Compagnon islamique Android</span>
+        </div>
+      </a>
 
-    <div class="privacy">
-      <strong>سياسة الخصوصية:</strong> التطبيق يعمل محلياً على هاتفك ولا يجمع أو يشارك أي بيانات شخصية.<br>
-      للاستفسار والدعم: kasdihamid@outlook.com
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">Français</button>
+        <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill" data-i18n="heroBadge">✦ Gratuit • Hors ligne • Sans publicité</div>
+      <h1 data-i18n="heroTitle">Ahl-al-Quran — Votre compagnon spirituel au quotidien</h1>
+      <p class="hero-desc" data-i18n="heroDesc">
+        Lisez le Saint Coran hors ligne, écoutez l'Adhan avec invocation vocale automatique, suivez vos prières, vos Adhkar, les 99 Noms d'Allah, le Tasbih intelligent, le guide complet du Hajj & de la Omra ainsi que le calendrier de la Hijama prophétique.
+      </p>
+
+      <div class="cta-group">
+        <a id="apk-download-btn" href="https://github.com/Gowfly1/Ahl-al-Quran-App/releases/latest" class="btn btn-primary">
+          <span>⬇</span>
+          <span data-i18n="downloadCta">Télécharger l'APK Android</span>
+        </a>
+        <a href="#screenshots" class="btn btn-secondary" data-i18n="previewCta">Voir les captures d'écran</a>
+      </div>
+
+      <div class="release-meta">
+        <span>📱 Android 8.0+</span>
+        <span id="version-badge">📦 <span data-i18n="latestVersion">Dernière version officielle</span></span>
+        <span>🔒 HTTPS • GitHub Releases</span>
+      </div>
+    </section>
+
+    <!-- Captures d'écran -->
+    <section id="screenshots">
+      <div class="section-head">
+        <h2 data-i18n="shotsTitle">Aperçu de l'application</h2>
+        <p data-i18n="shotsSub">Cliquez sur une capture pour l'agrandir. L'application propose un thème Clair, Sombre et Noir AMOLED.</p>
+      </div>
+
+      <div class="gallery">
+        <article class="shot-card" onclick="openLightbox('screen1.jpg', 'shot1Title')">
+          <div class="phone-frame">
+            <img src="screen1.jpg" alt="Horaires de prière et suivi de Khatma" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <strong data-i18n="shot1Title">Horaires de prière & Khatma</strong>
+            <span data-i18n="shot1Sub">Prochaine prière, compte à rebours et reprise du Coran</span>
+          </div>
+        </article>
+
+        <article class="shot-card" onclick="openLightbox('screen2.jpg', 'shot2Title')">
+          <div class="phone-frame">
+            <img src="screen2.jpg" alt="Bibliothèque des Adhkar" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <strong data-i18n="shot2Title">Bibliothèque des Adhkar</strong>
+            <span data-i18n="shot2Sub">Hisn al-Muslim, matin, soir, après la prière et sommeil</span>
+          </div>
+        </article>
+
+        <article class="shot-card" onclick="openLightbox('screen3.jpg', 'shot3Title')">
+          <div class="phone-frame">
+            <img src="screen3.jpg" alt="Services islamiques et bibliothèque audio" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <strong data-i18n="shot3Title">Services islamiques 3D</strong>
+            <span data-i18n="shot3Sub">Hajj & Omra, Hijama, Tasbih, 99 Noms, Qibla et Audio</span>
+          </div>
+        </article>
+
+        <article class="shot-card" onclick="openLightbox('screen4.jpg', 'shot4Title')">
+          <div class="phone-frame">
+            <img src="screen4.jpg" alt="Paramètres généraux et thèmes" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <strong data-i18n="shot4Title">Thèmes & Personnalisation</strong>
+            <span data-i18n="shot4Sub">Mode Clair, Sombre, AMOLED et effets de transition</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section id="features">
+      <div class="section-head">
+        <h2 data-i18n="featTitle">Tout ce dont vous avez besoin, réuni dans une seule app</h2>
+        <p data-i18n="featSub">Conçue pour rester rapide, claire et utilisable hors ligne au quotidien.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3 data-i18n="f1Title">Saint Coran hors ligne & Audio</h3>
+          <p data-i18n="f1Desc">Mushaf personnalisable avec plusieurs polices coraniques, cadres, suivi de Khatma et bibliothèque audio avec mode Focus synchronisé.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🕌</div>
+          <h3 data-i18n="f2Title">Adhan & Invocation après l'Adhan</h3>
+          <p data-i18n="f2Desc">Horaires précis, sélection individuelle du Muezzin et du Dua vocal par prière, volume amplifié et rappels du vendredi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🕋</div>
+          <h3 data-i18n="f3Title">Guide complet Hajj & Omra</h3>
+          <p data-i18n="f3Desc">Étapes pas à pas hors ligne, compteur intelligent de Tawaf et Sa'i, invocations par station, Miqat en avion et visite de Médine.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📿</div>
+          <h3 data-i18n="f4Title">Tasbih intelligent & 99 Noms d'Allah</h3>
+          <p data-i18n="f4Desc">Programme automatique après la prière (33-33-33+1), mode Khushu' OLED, et les 99 Noms avec explications et voix humaine hors ligne.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌙</div>
+          <h3 data-i18n="f5Title">Hijama prophétique & Jeûne Sunnah</h3>
+          <p data-i18n="f5Desc">Calendrier Hijri unifié avec dates 17, 19 et 21 pour la Hijama, rappels de jeûne (lundis, jeudis, jours blancs) et journal personnel.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3 data-i18n="f6Title">Adhkar flottants & Salawat</h3>
+          <p data-i18n="f6Desc">Invocations du matin et du soir, rappels discrets à l'écran avec voix humaines et respect automatique des horaires de prière.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide d'installation -->
+    <section id="install">
+      <div class="section-head">
+        <h2 data-i18n="instTitle">Installation rapide sur Android</h2>
+        <p data-i18n="instSub">Trois étapes simples pour installer le fichier APK en toute sécurité.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="s1Title">Téléchargez l'APK</h3>
+          <p data-i18n="s1Desc">Appuyez sur le bouton doré ci-dessus pour récupérer directement la dernière version officielle depuis GitHub Releases.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="s2Title">Autorisez l'installation</h3>
+          <p data-i18n="s2Desc">Ouvrez le fichier téléchargé. Si Android le demande, activez « Autoriser depuis cette source » pour votre navigateur.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="s3Title">Profitez d'Ahl-al-Quran</h3>
+          <p data-i18n="s3Desc">Lancez l'application, choisissez votre ville et votre thème préféré (Clair, Sombre ou AMOLED).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p data-i18n="footerCopy">Ahl-al-Quran (أهل القرآن) — Application islamique gratuite et respectueuse de votre vie privée.</p>
+      <p style="margin-top:8px;">
+        <span data-i18n="contactLabel">Contact :</span>
+        <a href="mailto:kasdihamid@outlook.com">kasdihamid@outlook.com</a>
+        •
+        <a href="https://github.com/Gowfly1/Ahl-al-Quran-App/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Zoom -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
   </div>
-</body>
-</html>
+
+  <script>
+    const translations = {
+      fr: {
+        brandTitle: "Ahl-al-Quran • أهل القرآن",
+        brandSub: "Compagnon islamique Android",
+        heroBadge: "✦ Gratuit • Hors ligne • Sans publicité",
+        heroTitle: "Ahl-al-Quran — Votre compagnon spirituel au quotidien",
+        heroDesc: "Lisez le Saint Coran hors ligne, écoutez l'Adhan avec invocation v
