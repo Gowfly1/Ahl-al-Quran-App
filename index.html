@@ -163,7 +163,7 @@
 
     h1 {
       font-size: clamp(1.9rem, 5vw, 3rem);
-      line-height: 1.22;
+      line-height: 1.25;
       font-weight: 800;
       margin-bottom: 16px;
       background: linear-gradient(135deg, #ffffff 25%, var(--gold-soft) 100%);
@@ -536,13 +536,13 @@
   <main class="container">
     <section class="hero">
       <div class="pill" data-i18n="heroBadge">✦ Gratuit • Hors ligne • Sans publicité</div>
-      <a id="apk-download-btn" href="https://github.com/Gowfly1/Ahl-al-Quran-App/releases/latest/download/Ahl-al-Quran.apk" class="btn btn-primary">
+      <h1 data-i18n="heroTitle">Ahl-al-Quran — Votre compagnon spirituel au quotidien</h1>
       <p class="hero-desc" data-i18n="heroDesc">
         Lisez le Saint Coran hors ligne, écoutez les récitations MP3 avec mode Focus, recevez l'Adhan avec invocation vocale automatique, et profitez des Adhkar, des 99 Noms d'Allah, du Tasbih intelligent, du guide Hajj & Omra et du calendrier Hijama.
       </p>
 
       <div class="cta-group">
-        <a id="apk-download-btn" href="https://github.com/Gowfly1/Ahl-al-Quran-App/releases/latest" class="btn btn-primary">
+        <a id="apk-download-btn" href="https://github.com/Gowfly1/Ahl-al-Quran-App/releases/latest/download/Ahl-al-Quran.apk" class="btn btn-primary">
           <span>⬇</span>
           <span data-i18n="downloadCta">Télécharger l'APK Android</span>
         </a>
@@ -1003,17 +1003,25 @@
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (data) {
             if (!data || !data.assets) return;
+            var chosen = null;
             for (var m = 0; m < data.assets.length; m++) {
               var asset = data.assets[m];
-              if (asset.name && asset.name.toLowerCase().slice(-4) === ".apk") {
-                var dlBtn = document.getElementById("apk-download-btn");
-                var badge = document.getElementById("version-badge");
-                if (dlBtn && asset.browser_download_url) dlBtn.href = asset.browser_download_url;
-                if (badge) {
-                  var sizeMb = (asset.size / (1024 * 1024)).toFixed(1);
-                  badge.textContent = "📦 " + (data.tag_name || "APK") + " • " + sizeMb + " Mo";
-                }
+              if (!asset.name) continue;
+              if (asset.name.toLowerCase() === "ahl-al-quran.apk") {
+                chosen = asset;
                 break;
+              }
+              if (!chosen && asset.name.toLowerCase().slice(-4) === ".apk") {
+                chosen = asset;
+              }
+            }
+            if (chosen) {
+              var dlBtn = document.getElementById("apk-download-btn");
+              var badge = document.getElementById("version-badge");
+              if (dlBtn && chosen.browser_download_url) dlBtn.href = chosen.browser_download_url;
+              if (badge) {
+                var sizeMb = (chosen.size / (1024 * 1024)).toFixed(1);
+                badge.textContent = "📦 " + (data.tag_name || "APK") + " • " + sizeMb + " Mo";
               }
             }
           })
@@ -1023,4 +1031,3 @@
   </script>
 </body>
 </html>
-       
