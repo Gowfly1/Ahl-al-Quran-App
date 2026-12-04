@@ -193,6 +193,8 @@
       gap: 10px;
       padding: 14px 26px;
       border-radius: 14px;
+      border: none;
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.98rem;
       text-decoration: none;
@@ -377,6 +379,52 @@
       font-size: 1rem;
       margin-bottom: 6px;
       color: var(--text);
+    }
+
+    .qr-section {
+      background: linear-gradient(135deg, rgba(16, 40, 32, 0.96), rgba(9, 26, 20, 0.96));
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .qr-section h2 {
+      color: var(--gold-soft);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      margin-bottom: 8px;
+    }
+
+    .qr-section p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .qr-card {
+      display: inline-block;
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      margin: 18px auto;
+    }
+
+    .qr-card img {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+
+    .qr-url {
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+      word-break: break-all;
+      margin-bottom: 18px;
+      direction: ltr;
     }
 
     .contact-box {
@@ -647,12 +695,36 @@
         <div class="step-card">
           <div class="step-num">2</div>
           <h3 data-i18n="s2Title">Autorisez l'installation</h3>
-          <p data-i18n="s2Desc">Ouvrez le fichier téléchargé. Si Android le demande, activez « Autoriser depuis cette source » pour votre navigateur.</p>
+          <p data-i18n="s2Desc">Ouvrez le fichier téléchargé, activez « Autoriser depuis cette source » si demandé, puis appuyez sur « Analyser l'appli » (ou « Plus de détails → Installer sans analyser »).</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
           <h3 data-i18n="s3Title">Profitez d'Ahl-al-Quran</h3>
           <p data-i18n="s3Desc">Lancez l'application, choisissez votre ville et votre thème préféré (Clair, Sombre ou AMOLED).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="share-qr">
+      <div class="qr-section">
+        <h2 data-i18n="qrTitle">Partager par Code QR</h2>
+        <p data-i18n="qrDesc">Scannez ce code avec l'appareil photo d'un autre téléphone pour ouvrir directement la page de téléchargement de la dernière version.</p>
+
+        <div class="qr-card">
+          <img src="qr-ahl-al-quran.png" alt="QR Code Ahl-al-Quran" loading="lazy" />
+        </div>
+
+        <div class="qr-url">https://gowfly1.github.io/Ahl-al-Quran-App/</div>
+
+        <div class="cta-group" style="margin-bottom:0;">
+          <a href="qr-ahl-al-quran.png" download="QR-Ahl-al-Quran.png" class="btn btn-primary">
+            <span>⬇</span>
+            <span data-i18n="qrDownload">Télécharger le QR Code</span>
+          </a>
+          <button type="button" id="copy-link-btn" class="btn btn-secondary">
+            <span>🔗</span>
+            <span data-i18n="qrCopy">Copier le lien</span>
+          </button>
         </div>
       </div>
     </section>
@@ -745,9 +817,14 @@
           s1Title: "Téléchargez l'APK",
           s1Desc: "Appuyez sur le bouton doré ci-dessus pour récupérer directement la dernière version officielle depuis GitHub Releases.",
           s2Title: "Autorisez l'installation",
-          s2Desc: "Ouvrez le fichier téléchargé. Si Android le demande, activez « Autoriser depuis cette source » pour votre navigateur.",
+          s2Desc: "Ouvrez le fichier téléchargé, activez « Autoriser depuis cette source » si demandé, puis appuyez sur « Analyser l'appli » (ou « Plus de détails → Installer sans analyser »).",
           s3Title: "Profitez d'Ahl-al-Quran",
           s3Desc: "Lancez l'application, choisissez votre ville et votre thème préféré (Clair, Sombre ou AMOLED).",
+          qrTitle: "Partager par Code QR",
+          qrDesc: "Scannez ce code avec l'appareil photo d'un autre téléphone pour ouvrir directement la page de téléchargement de la dernière version.",
+          qrDownload: "Télécharger le QR Code",
+          qrCopy: "Copier le lien",
+          qrCopied: "Lien copié ✓",
           contactTitle: "Besoin d'aide ou d'une suggestion ?",
           contactDesc: "Contactez directement le développeur sur Facebook ou par e-mail pour signaler un problème, poser une question ou proposer une amélioration.",
           fbCta: "Contacter sur Facebook",
@@ -798,9 +875,14 @@
           s1Title: "حمّل ملف التطبيق",
           s1Desc: "اضغط على زر التحميل الذهبي أعلاه للحصول على أحدث نسخة رسمية مباشرة من GitHub.",
           s2Title: "اسمح بالتثبيت",
-          s2Desc: "افتح الملف بعد التحميل، وعند الطلب فعّل خيار «السماح من هذا المصدر» لمتصفحك.",
+          s2Desc: "افتح الملف بعد التحميل، فعّل «السماح من هذا المصدر» عند الطلب، ثم اضغط «فحص التطبيق» (أو «المزيد من التفاصيل ← التثبيت على أي حال»).",
           s3Title: "ابدأ الاستخدام فوراً",
           s3Desc: "اختر مدينتك ومظهرك المفضل (نهاري، ليلي أو AMOLED) واستمتع بالتطبيق.",
+          qrTitle: "مشاركة التطبيق عبر رمز QR",
+          qrDesc: "امسح هذا الرمز بكاميرا أي هاتف آخر للوصول مباشرة إلى صفحة تحميل أحدث إصدار من التطبيق.",
+          qrDownload: "تحميل صورة رمز QR",
+          qrCopy: "نسخ الرابط",
+          qrCopied: "تم نسخ الرابط ✓",
           contactTitle: "هل لديك استفسار أو اقتراح؟",
           contactDesc: "تواصل مباشرة مع المطور عبر فيسبوك أو البريد الإلكتروني للإبلاغ عن أي مشكلة أو اقتراح ميزة جديدة.",
           fbCta: "التواصل عبر فيسبوك",
@@ -887,6 +969,31 @@
         if (e.key === "Escape") closeLightbox();
       });
 
+      var copyBtn = document.getElementById("copy-link-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var url = "https://gowfly1.github.io/Ahl-al-Quran-App/";
+          var label = copyBtn.querySelector("[data-i18n]");
+          function showCopied() {
+            if (!label) return;
+            label.textContent = translations[currentLang].qrCopied;
+            setTimeout(function () {
+              label.textContent = translations[currentLang].qrCopy;
+            }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(showCopied).catch(function () {});
+          } else {
+            var tmp = document.createElement("textarea");
+            tmp.value = url;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { document.execCommand("copy"); showCopied(); } catch (e) {}
+            document.body.removeChild(tmp);
+          }
+        });
+      }
+
       var saved = readLang();
       var browserAr = ((navigator.language || "").toLowerCase().indexOf("ar") === 0);
       setLang(saved || (browserAr ? "ar" : "fr"));
@@ -916,3 +1023,4 @@
   </script>
 </body>
 </html>
+       
