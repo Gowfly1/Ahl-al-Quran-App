@@ -449,6 +449,63 @@
       font-size: 0.95rem;
     }
 
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(16, 40, 32, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.visitors {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-soft);
+    }
+
+    .stat-icon.downloads {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+    }
+
+    .stat-info {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.2;
+    }
+
+    .stat-value {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     footer {
       border-top: 1px solid rgba(212, 175, 55, 0.16);
       padding: 26px 0 38px;
@@ -751,6 +808,37 @@
 
   <footer>
     <div class="container">
+      <div class="stats-bar" aria-label="Statistiques du site">
+        <div class="stat-pill">
+          <span class="stat-icon visitors" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="stat-info">
+            <span class="stat-value" id="visitors-count">—</span>
+            <span class="stat-label" data-i18n="statVisitors">Visiteurs</span>
+          </span>
+        </div>
+
+        <div class="stat-pill">
+          <span class="stat-icon downloads" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </span>
+          <span class="stat-info">
+            <span class="stat-value" id="downloads-count">—</span>
+            <span class="stat-label" data-i18n="statDownloads">Téléchargements</span>
+          </span>
+        </div>
+      </div>
+
       <p data-i18n="footerCopy">Ahl-al-Quran (أهل القرآن) — Application islamique gratuite et respectueuse de votre vie privée.</p>
       <p style="margin-top:8px;">
         <a href="https://www.facebook.com/share/1A46V378fV/" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -829,6 +917,8 @@
           contactDesc: "Contactez directement le développeur sur Facebook ou par e-mail pour signaler un problème, poser une question ou proposer une amélioration.",
           fbCta: "Contacter sur Facebook",
           emailCta: "Envoyer un e-mail",
+          statVisitors: "Visiteurs",
+          statDownloads: "Téléchargements",
           footerCopy: "Ahl-al-Quran (أهل القرآن) — Application islamique gratuite et respectueuse de votre vie privée."
         },
         ar: {
@@ -887,19 +977,27 @@
           contactDesc: "تواصل مباشرة مع المطور عبر فيسبوك أو البريد الإلكتروني للإبلاغ عن أي مشكلة أو اقتراح ميزة جديدة.",
           fbCta: "التواصل عبر فيسبوك",
           emailCta: "مراسلة عبر البريد",
+          statVisitors: "زائر",
+          statDownloads: "تحميل",
           footerCopy: "تطبيق أهل القرآن — مجاني بالكامل ويحترم خصوصيتك."
         }
       };
 
       var currentLang = "fr";
       var currentLightboxKey = "";
+      var currentDownloads = null;
 
-      function saveLang(lang) {
-        try { localStorage.setItem("ahl_site_lang", lang); } catch (e) {}
+      function formatNum(n) {
+        if (typeof n !== "number" || isNaN(n)) return "—";
+        try { return n.toLocaleString("fr-FR"); } catch (e) { return String(n); }
       }
 
-      function readLang() {
-        try { return localStorage.getItem("ahl_site_lang"); } catch (e) { return null; }
+      function saveLS(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      function readLS(k) {
+        try { return localStorage.getItem(k); } catch (e) { return null; }
       }
 
       function setLang(lang) {
@@ -925,7 +1023,7 @@
           var cap = document.getElementById("lightbox-caption");
           if (cap) cap.textContent = translations[lang][currentLightboxKey] || "";
         }
-        saveLang(lang);
+        saveLS("ahl_site_lang", lang);
       }
 
       function openLightbox(src, titleKey) {
@@ -994,18 +1092,64 @@
         });
       }
 
-      var saved = readLang();
+      var saved = readLS("ahl_site_lang");
       var browserAr = ((navigator.language || "").toLowerCase().indexOf("ar") === 0);
       setLang(saved || (browserAr ? "ar" : "fr"));
 
-      if (window.fetch) {
-        fetch("https://api.github.com/repos/Gowfly1/Ahl-al-Quran-App/releases/latest")
+      var visitorsEl = document.getElementById("visitors-count");
+      var downloadsEl = document.getElementById("downloads-count");
+      var dlBtn = document.getElementById("apk-download-btn");
+      var badge = document.getElementById("version-badge");
+
+      if (dlBtn) {
+        dlBtn.addEventListener("click", function () {
+          if (typeof currentDownloads === "number" && downloadsEl) {
+            currentDownloads += 1;
+            downloadsEl.textContent = formatNum(currentDownloads);
+          }
+        });
+      }
+
+      function applyReleaseData(info) {
+        if (!info) return;
+        if (typeof info.totalDownloads === "number" && downloadsEl) {
+          currentDownloads = info.totalDownloads;
+          downloadsEl.textContent = formatNum(currentDownloads);
+        }
+        if (dlBtn && info.url) dlBtn.href = info.url;
+        if (badge && info.tag && info.sizeMb) {
+          badge.textContent = "📦 " + info.tag + " • " + info.sizeMb + " Mo";
+        }
+      }
+
+      var cachedGh = null;
+      try { cachedGh = JSON.parse(readLS("ahl_gh_stats_v1") || "null"); } catch (e) {}
+      if (cachedGh) applyReleaseData(cachedGh);
+
+      var needsGhFetch = !cachedGh || (Date.now() - (cachedGh.ts || 0) > 120000);
+      if (window.fetch && needsGhFetch) {
+        fetch("https://api.github.com/repos/Gowfly1/Ahl-al-Quran-App/releases?per_page=100")
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) {
-            if (!data || !data.assets) return;
+          .then(function (releases) {
+            if (!releases || !releases.length) return;
+            var totalDl = 0;
+            var latestRel = null;
+            for (var r = 0; r < releases.length; r++) {
+              var rel = releases[r];
+              if (rel.draft) continue;
+              if (!latestRel && !rel.prerelease) latestRel = rel;
+              var assets = rel.assets || [];
+              for (var a = 0; a < assets.length; a++) {
+                if (assets[a].name && assets[a].name.toLowerCase().slice(-4) === ".apk") {
+                  totalDl += (assets[a].download_count || 0);
+                }
+              }
+            }
+            if (!latestRel) latestRel = releases[0];
             var chosen = null;
-            for (var m = 0; m < data.assets.length; m++) {
-              var asset = data.assets[m];
+            var latestAssets = (latestRel && latestRel.assets) ? latestRel.assets : [];
+            for (var m = 0; m < latestAssets.length; m++) {
+              var asset = latestAssets[m];
               if (!asset.name) continue;
               if (asset.name.toLowerCase() === "ahl-al-quran.apk") {
                 chosen = asset;
@@ -1015,17 +1159,40 @@
                 chosen = asset;
               }
             }
-            if (chosen) {
-              var dlBtn = document.getElementById("apk-download-btn");
-              var badge = document.getElementById("version-badge");
-              if (dlBtn && chosen.browser_download_url) dlBtn.href = chosen.browser_download_url;
-              if (badge) {
-                var sizeMb = (chosen.size / (1024 * 1024)).toFixed(1);
-                badge.textContent = "📦 " + (data.tag_name || "APK") + " • " + sizeMb + " Mo";
-              }
-            }
+            var info = {
+              totalDownloads: totalDl,
+              tag: latestRel ? (latestRel.tag_name || "APK") : "APK",
+              sizeMb: chosen ? (chosen.size / (1024 * 1024)).toFixed(1) : null,
+              url: chosen ? chosen.browser_download_url : null,
+              ts: Date.now()
+            };
+            saveLS("ahl_gh_stats_v1", JSON.stringify(info));
+            applyReleaseData(info);
           })
           .catch(function () {});
+      }
+
+      if (visitorsEl) {
+        var sessionVal = null;
+        try { sessionVal = sessionStorage.getItem("ahl_session_visitors"); } catch (e) {}
+        var cachedVisitors = readLS("ahl_last_visitors");
+        if (sessionVal) {
+          visitorsEl.textContent = formatNum(Number(sessionVal));
+        } else {
+          if (cachedVisitors) visitorsEl.textContent = formatNum(Number(cachedVisitors));
+          if (window.fetch) {
+            fetch("https://api.counterapi.dev/v1/gowfly1-ahl-al-quran/visitors/up")
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (data) {
+                if (data && typeof data.count === "number") {
+                  visitorsEl.textContent = formatNum(data.count);
+                  saveLS("ahl_last_visitors", String(data.count));
+                  try { sessionStorage.setItem("ahl_session_visitors", String(data.count)); } catch (e) {}
+                }
+              })
+              .catch(function () {});
+          }
+        }
       }
     })();
   </script>
