@@ -1173,28 +1173,24 @@
       }
 
       if (visitorsEl) {
-        var sessionVal = null;
-        try { sessionVal = sessionStorage.getItem("ahl_session_visitors"); } catch (e) {}
         var cachedVisitors = readLS("ahl_last_visitors");
-        if (sessionVal) {
-          visitorsEl.textContent = formatNum(Number(sessionVal));
-        } else {
-          if (cachedVisitors) visitorsEl.textContent = formatNum(Number(cachedVisitors));
-          if (window.fetch) {
-            fetch("https://api.counterapi.dev/v1/gowfly1-ahl-al-quran/visitors/up")
-              .then(function (r) { return r.ok ? r.json() : null; })
-              .then(function (data) {
-                if (data && typeof data.count === "number") {
-                  visitorsEl.textContent = formatNum(data.count);
-                  saveLS("ahl_last_visitors", String(data.count));
-                  try { sessionStorage.setItem("ahl_session_visitors", String(data.count)); } catch (e) {}
-                }
-              })
-              .catch(function () {});
-          }
+        if (cachedVisitors) visitorsEl.textContent = formatNum(Number(cachedVisitors));
+        if (window.fetch) {
+          fetch("https://ahl-al-quran.goatcounter.com/counter/TOTAL.json")
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              if (!data || data.count == null) return;
+              var raw = parseInt(String(data.count).replace(/[^\d]/g, ""), 10);
+              if (!isNaN(raw)) {
+                visitorsEl.textContent = formatNum(raw);
+                saveLS("ahl_last_visitors", String(raw));
+              }
+            })
+            .catch(function () {});
         }
       }
     })();
   </script>
+  <script data-goatcounter="https://ahl-al-quran.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
